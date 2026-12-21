@@ -8,14 +8,14 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <link rel="icon" href="./assets/robot-uMNzrlpG.png">
     <title>Loop Slam!</title>
-    <script type="module" crossorigin src="./assets/index-CI1kEf85.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-Cb2j6EC8.css">
+    <script type="module" crossorigin src="./assets/index-BpTj1EX-.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DM-SbuQ_.css">
   </head>
   <body>
     <canvas id="game" aria-label="Loop Slam!"></canvas>
     <section id="lobby" class="screen" hidden inert>
       <div class="resources">
-        <span class="chip"><i role="img" aria-label="Năng lượng" class="battery"></i><span id="energy"></span><small id="timer"></small></span>
+        <button id="energy-offer" class="chip"><i role="img" aria-label="Năng lượng" class="battery"></i><span id="energy"></span><small id="timer"></small></button>
         <span class="chip"><i role="img" aria-label="Xu" class="coin"></i><span id="money"></span></span>
         <span class="chip"><i role="img" aria-label="Tinh thể" class="gem"></i><span id="gems"></span></span>
       </div>
@@ -30,6 +30,11 @@
           <button id="skip-story" aria-label="Bỏ qua hướng dẫn">Bỏ qua</button>
         </div>
         <div id="island">
+          <div id="daily-links">
+            <button id="tasks"><img src="./assets/daily-Bt6WJ1A8.png" alt="">Nhiệm vụ</button>
+            <button id="calendar"><img src="./assets/calendar-CkDmeZGC.png" alt="">Điểm danh</button>
+            <button id="offline"><img src="./assets/offline-BMSr6PvO.png" alt="">Tích luỹ</button>
+          </div>
           <span id="battle-cp" class="chip"></span>
           <button class="secondary arr" id="prev" aria-label="Chương trước"></button>
           <button class="secondary arr" id="next" aria-label="Chương sau"></button>
@@ -68,6 +73,7 @@
         <span class="chip"><i role="img" aria-label="Xu" class="coin"></i><span>+<span id="earned-coins"></span></span></span>
         <span class="chip"><i role="img" aria-label="Tinh thể" class="gem"></i><span>+<span id="earned-gems"></span></span></span>
       </div>
+      <button class="secondary" id="double" hidden></button>
       <button class="primary" id="retry">Chơi lại<small><i role="img" aria-label="Tốn năng lượng" class="battery"></i> 5</small></button>
       <button class="secondary" id="home"><img class="icon" src="./assets/home-ehTSseRI.png" loading="lazy" alt="">Về sảnh</button>
     </section>
@@ -85,6 +91,8 @@
             <div id="overload" role="img" aria-label="Quá tải" hidden>
               <img src="./assets/bolt-B0GoOqLP.png" alt="" draggable="false" width="23">
               <span class="track"><i></i></span>
+              <img id="cutguard" src="./assets/cutguard-CgJdDg4z.png" alt="Chặn một nhát cắt" width="24" hidden>
+              <b id="line-left"></b>
             </div>
           </div>
           <button id="skip-fight" hidden aria-label="Bỏ qua hướng dẫn">Bỏ qua</button>
