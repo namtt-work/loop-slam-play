@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>P8 · So sánh giao diện gọn (Compact UI)</title>
+<style>
+  :root {
+    --bg: #171130;
+    --card: #241b4b;
+    --card-2: #2d225c;
+    --line: #463783;
+    --gold: #ffcb3b;
+    --cyan: #38d9ff;
+    --good: #68f09c;
+    --bad: #ff8c9e;
+    --text: #f3f0ff;
+    --muted: #b7aedc;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: radial-gradient(circle at 50% 0%, #2d1f66 0%, var(--bg) 52%);
+    color: var(--text);
+    line-height: 1.48;
+  }
+  main { max-width: 1320px; margin: 0 auto; padding: 24px 18px 56px; }
+  header {
+    display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: baseline;
+    justify-content: space-between; border-bottom: 1px solid var(--line);
+    padding-bottom: 14px; margin-bottom: 22px;
+  }
+  h1 { margin: 0; font-size: 24px; letter-spacing: -0.01em; }
+  .badge {
+    display: inline-block; padding: 3px 10px; border-radius: 999px;
+    background: rgba(255, 203, 59, 0.14); border: 1px solid rgba(255, 203, 59, 0.45);
+    color: var(--gold); font-size: 12px; font-weight: 700;
+  }
+  .lead { margin: 0 0 22px; color: var(--muted); max-width: 82ch; font-size: 15px; }
+  .rec-box {
+    background: linear-gradient(135deg, rgba(56, 217, 255, 0.12), rgba(255, 203, 59, 0.1));
+    border: 1.5px solid rgba(56, 217, 255, 0.55);
+    border-radius: 16px; padding: 14px 18px; margin-bottom: 26px;
+  }
+  .rec-box b { color: var(--gold); }
+  h2 {
+    margin: 30px 0 12px; font-size: 19px; color: var(--gold);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .grid-4 {
+    display: grid; gap: 16px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .grid-2 {
+    display: grid; gap: 18px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 780px;
+  }
+  .grid-3 {
+    display: grid; gap: 16px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  @media (max-width: 1080px) { .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 700px) {
+    .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+  }
+  figure {
+    margin: 0; background: var(--card); border: 1px solid var(--line);
+    border-radius: 16px; overflow: hidden; display: flex; flex-direction: column;
+  }
+  figure.recommended {
+    border: 2px solid var(--cyan);
+    box-shadow: 0 0 0 3px rgba(56, 217, 255, 0.14);
+  }
+  figure img {
+    display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover;
+    background: #120c26;
+  }
+  figcaption { padding: 11px 13px 13px; font-size: 13px; }
+  .cap-title {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    font-weight: 700; font-size: 14px; margin-bottom: 4px;
+  }
+  .tag-rec {
+    font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 999px;
+    background: var(--cyan); color: #0c1630; text-transform: uppercase;
+  }
+  .cap-sub { color: var(--muted); margin: 0; }
+  .card {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 14px; padding: 14px 16px;
+  }
+  .card h3 { margin: 0 0 8px; font-size: 15px; display: flex; justify-content: space-between; align-items: center; }
+  .card ul { margin: 0; padding-left: 18px; font-size: 13.5px; }
+  .card li { margin: 4px 0; }
+  .pro::marker { color: var(--good); }
+  .con::marker { color: var(--bad); }
+  .label-pro { color: var(--good); font-weight: 700; font-size: 12px; margin-top: 8px; }
+  .label-con { color: var(--bad); font-weight: 700; font-size: 12px; margin-top: 8px; }
+  .table-wrap {
+    overflow-x: auto; background: var(--card); border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 720px; }
+  th, td {
+    text-align: left; padding: 9px 12px; border-bottom: 1px solid rgba(70, 55, 131, 0.55);
+    vertical-align: top;
+  }
+  th { background: var(--card-2); color: var(--gold); font-size: 12px; text-transform: uppercase; letter-spacing: 0.03em; }
+  tr:last-child td { border-bottom: 0; }
+  .pill {
+    display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap;
+  }
+  .pill-out { background: rgba(104, 240, 156, 0.16); color: var(--good); border: 1px solid rgba(104, 240, 156, 0.45); }
+  .pill-tap { background: rgba(56, 217, 255, 0.14); color: var(--cyan); border: 1px solid rgba(56, 217, 255, 0.45); }
+  .pill-cond { background: rgba(255, 203, 59, 0.15); color: var(--gold); border: 1px solid rgba(255, 203, 59, 0.45); }
+  .pill-hide { background: rgba(255, 140, 158, 0.12); color: var(--bad); border: 1px solid rgba(255, 140, 158, 0.35); }
+  .note {
+    margin-top: 14px; padding: 12px 15px; border-radius: 12px;
+    background: rgba(255, 203, 59, 0.08); border: 1px solid rgba(255, 203, 59, 0.35);
+    color: var(--muted); font-size: 13px;
+  }
+  .note strong { color: var(--gold); }
+  footer { margin-top: 28px; color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--line); padding-top: 12px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1>P8 · Thử thách ngày — Concept giao diện gọn (Compact UI)</h1>
+    </div>
+    <span class="badge">Chờ chủ duyệt · Chưa sửa mã nguồn</span>
+  </header>
+
+  <p class="lead">
+    Luật chơi giữ nguyên 100% theo bản đã duyệt (<code>spec-P8-A.md</code>), chỉ tách lớp trình bày:
+    <strong>mặt chính cực thoáng, nhìn 1 giây là hiểu</strong>; các chi tiết phụ (mã đề, giải thích biến thể, số thưởng từng rương, luật tuần 3/5, kỷ lục) mở khi <strong>chạm</strong> (vùng chạm ≥44 px, nút CTA ≥56 px).
+  </p>
+
+  <div class="rec-box">
+    <b>Đề xuất:</b> Chọn <b>Compact 2</b> (<code>compact-2.png</code> + <code>compact-2-popover.png</code>) đi kèm <b>Result Compact</b> (<code>result-compact.png</code>).
+    Giữ được sự thoáng đãng 1 giây nhìn hiểu ngay, vẫn có động lực nhìn đích (3 rương đóng + trùm chặng 6), dư rộng trên màn ngắn <code>390×640</code> và đồng bộ 100% ngôn ngữ thị giác từ bảng → HUD → kết quả.
+  </div>
+
+  <h2>1. Bảng Thử thách ngày: Hiện tại vs Compact 1 vs Compact 2 (+ Popover)</h2>
+  <div class="grid-4">
+    <figure>
+      <img src="current-panel.png" alt="Bản hiện tại - ui-a/panel.png">
+      <figcaption>
+        <div class="cap-title">Hiện tại (Concept A)</div>
+        <p class="cap-sub">Nhiều chữ/số cùng lúc: mã #261222, mô tả +1/đàn, cụm thưởng 60/80/5/10/Tốt đè quanh đảo, nguyên dải tuần 5 ô.</p>
+      </figcaption>
+    </figure>
+    <figure>
+      <img src="compact-1.png" alt="Compact 1 - Popup nổi nhỏ trên sảnh mờ">
+      <figcaption>
+        <div class="cap-title">Compact 1 · Popup nổi nhỏ</div>
+        <p class="cap-sub">Thoáng tối đa trên sảnh mờ: chỉ tên sân, đồng hồ, nút <code>!</code>, <code>Bom khắp nơi</code>, 3 ô lượt và <code>Bắt đầu</code>.</p>
+      </figcaption>
+    </figure>
+    <figure class="recommended">
+      <img src="compact-2.png" alt="Compact 2 - Card gọn với thanh 6 chặng và 3 rương đóng">
+      <figcaption>
+        <div class="cap-title">Compact 2 · 1 thanh tiến độ <span class="tag-rec">Đề xuất</span></div>
+        <p class="cap-sub">Thêm đảo chương gọn sạch, 1 thanh 6 chặng + 3 rương đóng không số/chữ và 1 chip <code>Tuần 0/5</code>.</p>
+      </figcaption>
+    </figure>
+    <figure class="recommended">
+      <img src="compact-2-popover.png" alt="Compact 2 mở popover khi chạm nút chấm than">
+      <figcaption>
+        <div class="cap-title">Compact 2 + Popover <code>!</code></div>
+        <p class="cap-sub">Chạm <code>!</code> mở bóng thoại: <code>#261222</code>, giải thích đầy đủ <code>Bom khắp nơi</code>, luật tuần 3/5 và gợi ý chạm rương.</p>
+      </figcaption>
+    </figure>
+  </div>
+
+  <div class="note">
+    <strong>Ghi chú trung thực về ảnh AI:</strong> Lượt tinh chỉnh thứ 2 gặp giới hạn quota tạo ảnh (<code>HTTP 429</code>, reset sau ~3h50m). Bản <code>compact-2-popover.png</code> bị lặp 1 icon trùm phía trên ô 6 (khi code thật sẽ là <strong>rương vàng đóng</strong> đúng như <code>compact-2.png</code>). Chiều cao khung trong ảnh AI cũng hơi cao hơn mục tiêu CSS; bảng mục 4 bên dưới ghi rõ kích thước thật khi dựng HTML/CSS ở <code>390×640</code>.
+  </div>
+
+  <h2>2. Màn Kết quả (tình huống thua 4/6, mới mở Đồng +60)</h2>
+  <div class="grid-2">
+    <figure>
+      <img src="current-result.png" alt="Màn kết quả hiện tại">
+      <figcaption>
+        <div class="cap-title">Hiện tại (ui-a/result-loss.png)</div>
+        <p class="cap-sub">Hiện đủ mã đề, giờ chạy, đảo chương lớn, cả 2 thẻ Bạc/Vàng bị khóa cùng toàn bộ thưởng chưa đạt → nặng mắt sau trận thua.</p>
+      </figcaption>
+    </figure>
+    <figure class="recommended">
+      <img src="result-compact.png" alt="Màn kết quả gọn Compact">
+      <figcaption>
+        <div class="cap-title">Result Compact <span class="tag-rec">Đề xuất</span></div>
+        <p class="cap-sub">Chỉ giữ <code>Hết máu</code>, nút <code>!</code>, thanh <code>4/6</code>, 1 bệ thưởng <strong>mới đạt</strong> (<code>MỚI · Đồng +60</code>), lượt còn và <code>Thử lại / Về sảnh</code>.</p>
+      </figcaption>
+    </figure>
+  </div>
+
+  <h2>3. Ưu / nhược điểm ngắn gọn</h2>
+  <div class="grid-3">
+    <div class="card">
+      <h3>Hiện tại (Concept A)</h3>
+      <div class="label-pro">Ưu điểm</div>
+      <ul>
+        <li class="pro">Không cần chạm thêm vẫn thấy đủ số thưởng và ô tuần.</li>
+        <li class="pro">Đảo chương lớn, nổi bật nhân vật và không khí trạm điện.</li>
+        <li class="pro">Đã code xong và chạy ổn trong PR #36.</li>
+      </ul>
+      <div class="label-con">Nhược điểm</div>
+      <ul>
+        <li class="con">Quá nhiều chữ, số, hộp con dồn vào 1 màn → mất 4–5 giây mới quét xong.</li>
+        <li class="con">Khít chặt trên màn <code>390×640</code> (~585–621 px).</li>
+        <li class="con">Màn thua vẫn bày thẻ Bạc/Vàng khóa kèm thưởng chưa lấy.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Compact 1 · Popup nhỏ</h3>
+      <div class="label-pro">Ưu điểm</div>
+      <ul>
+        <li class="pro">Nhẹ và nhanh nhất: đọc hiểu trong dưới 1 giây.</li>
+        <li class="pro">Vừa rất rộng trên <code>390×640</code> (dư ~280 px).</li>
+        <li class="pro">Thấy rõ sảnh chính mờ phía sau, cảm giác popup nhẹ nhàng.</li>
+      </ul>
+      <div class="label-con">Nhược điểm</div>
+      <ul>
+        <li class="con">Mất hình ảnh đích (6 chặng / 3 rương / trùm) nên giảm tò mò.</li>
+        <li class="con">Lộ tiêu đề <code>Chương 1 · Bìa rừng</code> của sảnh ngay phía trên gây dễ nhầm với <code>Trạm điện cũ</code>.</li>
+        <li class="con">Người mới phải chạm <code>!</code> mới biết có thưởng tuần và 3 mốc rương.</li>
+      </ul>
+    </div>
+    <div class="card" style="border-color: var(--cyan);">
+      <h3>Compact 2 · 1 thanh tiến độ <span class="tag-rec">Đề xuất</span></h3>
+      <div class="label-pro">Ưu điểm</div>
+      <ul>
+        <li class="pro">Vẫn cực thoáng nhưng thấy ngay mục tiêu: 6 chặng, 3 rương, trùm cuối.</li>
+        <li class="pro">Đủ rộng cho <code>390×640</code> (dư ~130 px, không cần cuộn).</li>
+        <li class="pro">Khớp hoàn toàn với <code>Result Compact</code> và thanh 6 ô trên HUD.</li>
+        <li class="pro">Tách rõ lớp: chạm rương xem thưởng (tooltip), chạm <code>!</code> xem luật &amp; mã (popover), chạm <code>Tuần 0/5</code> xem lịch tuần (sheet).</li>
+      </ul>
+      <div class="label-con">Nhược điểm</div>
+      <ul>
+        <li class="con">Cần thêm 1 chạm nếu muốn xem số thưởng rương cụ thể.</li>
+        <li class="con">Cao hơn Compact 1 khoảng ~150 px.</li>
+        <li class="con">Phải giữ vùng chạm rương &amp; nút <code>!</code> tối thiểu 44 px trong CSS.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>4. Độ vừa khung ở <code>390×640</code> (ước tính CSS khi triển khai)</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Khối</th>
+          <th>Hiện tại (ui-a)</th>
+          <th>Compact 1</th>
+          <th>Compact 2</th>
+          <th>Result Compact</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Header + nút <code>×</code> / <code>!</code></td><td>~62 px</td><td>~56 px</td><td>~56 px</td><td>~56 px</td></tr>
+        <tr><td>Hàng chip sân / giờ / <code>!</code></td><td>~36 px</td><td>~44 px</td><td>~44 px</td><td>(giấu vào <code>!</code>)</td></tr>
+        <tr><td>Đảo chương minh hoạ</td><td>~185 px</td><td>0 px</td><td>~120 px</td><td>0 px</td></tr>
+        <tr><td>Biến thể ngắn</td><td>(lồng trên đảo)</td><td>~76 px</td><td>~40 px</td><td>—</td></tr>
+        <tr><td>Thanh 6 chặng / rương sạch</td><td>~112 px (kèm số/tên)</td><td>0 px</td><td>~72 px</td><td>~56 px (nhãn <code>4/6</code>)</td></tr>
+        <tr><td>Bệ thưởng mới đạt</td><td>—</td><td>—</td><td>—</td><td>~170 px</td></tr>
+        <tr><td>Hàng lượt (+ chip <code>Tuần 0/5</code>)</td><td>~48 px</td><td>~56 px</td><td>~50 px</td><td>~48 px</td></tr>
+        <tr><td>Dải tuần 5 ô</td><td>~92 px</td><td>0 px</td><td>0 px</td><td>—</td></tr>
+        <tr><td>CTA chính (≥56 px) (+ Về sảnh)</td><td>~60 px</td><td>~58 px</td><td>~58 px</td><td>~116 px (2 nút)</td></tr>
+        <tr>
+          <td><strong>Tổng chiều cao card</strong></td>
+          <td><strong>~585–621 px</strong> (rất khít)</td>
+          <td><strong>~330–360 px</strong> (dư ~280 px)</td>
+          <td><strong>~480–510 px</strong> (dư ~130 px)</td>
+          <td><strong>~440–470 px</strong> (dư ~170 px)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>5. Bảng phân tầng đầy đủ (Ngoài mặt chính vs Chạm mới xem)</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Màn</th>
+          <th>Thành phần</th>
+          <th>Lớp</th>
+          <th>Chạm gì &amp; hiện gì / kiểu UI</th>
+          <th>Lý do (1 dòng)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Panel</td><td>Tiêu đề + icon xúc xắc mặt trời + nút <code>×</code></td><td><span class="pill pill-out">Ngoài mặt chính</span></td><td>—</td><td>Định danh và lối thoát cố định.</td></tr>
+        <tr><td>Panel</td><td>Tên sân gọn (<code>Trạm điện cũ</code>)</td><td><span class="pill pill-out">Ngoài mặt chính</span></td><td>—</td><td>Báo ngay sân hôm nay.</td></tr>
+        <tr><td>Panel</td><td>Icon + tên ngắn biến thể (<code>Bom khắp nơi</code>)</td><td><span class="pill pill-out">Ngoài mặt chính</span></td><td>Chạm mở chung popover giải thích</td><td>Nhận diện luật lạ trong 0,5 giây.</td></tr>
+        <tr><td>Panel</td><td>Đồng hồ đếm ngược (<code>17:33</code>)</td><td><span class="pill pill-out">Ngoài mặt chính</span></td><td>—</td><td>Nhịp đổi đề hằng ngày, gọn nhẹ.</td></tr>
+        <tr><td>Panel</td><td>Số lượt (2 icon + 1 ô QC nét đứt)</td><td><span class="pill pill-out">Ngoài mặt chính</span></td><td>—</td><td>Hiểu ngay số lượt không cần chữ.</td></tr>
+        <tr><td>Panel</td><td>Nút <code>Bắt đầu</code> (≥56 px)</td><td><span class="pill pill-out">Ngoài mặt chính</span></td><td>—</td><td>Hành động chính duy nhất.</td></tr>
+        <tr><td>Panel</td><td>Nút <code>QC +1</code> / <code>Mở rương</code> tuần</td><td><span class="pill pill-cond">Có điều kiện</span></td><td>Chỉ hiện khi hết 2 lượt miễn phí / khi có rương Hiếm chờ nhận</td><td>Không để người chơi kẹt lượt hoặc quên quà lớn.</td></tr>
+        <tr><td>Panel</td><td>Thanh 6 chặng + 3 rương đóng (không số)</td><td><span class="pill pill-out">Compact 2</span> · <span class="pill pill-tap">Compact 1</span></td><td>Chạm rương → <strong>Tooltip</strong> thưởng mốc đó</td><td>Tạo động lực rõ ràng mà vẫn thoáng.</td></tr>
+        <tr><td>Panel</td><td>Số thưởng Đồng / Bạc / Vàng (60, 80+5, 10+Tốt)</td><td><span class="pill pill-tap">Chạm mới xem</span></td><td>Chạm rương 3 / 5 / 6 → <strong>Tooltip</strong> nhỏ phía trên rương</td><td>Bỏ cụm số dày đặc trên mặt chính.</td></tr>
+        <tr><td>Panel</td><td>Mã đề <code>#YYMMDD</code> &amp; kỷ lục chi tiết</td><td><span class="pill pill-tap">Chạm mới xem</span></td><td>Chạm <code>!</code> → <strong>Popover</strong></td><td>Thông tin tra cứu, không cần xem mỗi lần mở bảng.</td></tr>
+        <tr><td>Panel</td><td>Mô tả đầy đủ biến thể (<code>+1/đàn</code>, câu giải thích)</td><td><span class="pill pill-tap">Chạm mới xem</span></td><td>Chạm <code>!</code> hoặc pill biến thể → <strong>Popover</strong></td><td>Tránh câu dài làm rối màn nhỏ.</td></tr>
+        <tr><td>Panel</td><td>Luật tuần 3/5 (<code>+20</code> tinh thể, rương <code>Hiếm</code>)</td><td><span class="pill pill-tap">Chạm mới xem</span></td><td>Compact 2: chạm chip <code>Tuần 0/5</code> → <strong>Bottom sheet</strong> (Compact 1: trong <code>!</code>)</td><td>Giải phóng nguyên khối ~92 px ở đáy bảng.</td></tr>
+        <tr><td>Panel</td><td>Nhãn <code>0 pin</code> (miễn phí năng lượng)</td><td><span class="pill pill-tap">Chạm mới xem</span></td><td>Chạm <code>!</code> → <strong>Popover</strong></td><td>Biết 1 lần là nhớ, bớt 1 badge phụ.</td></tr>
+        <tr><td>Kết quả</td><td>Tiêu đề (<code>Hết máu</code> / <code>Vượt thử thách!</code>)</td><td><span class="pill pill-out">Ngoài mặt chính</span></td><td>—</td><td>Kết cục tức thì.</td></tr>
+        <tr><td>Kết quả</td><td>Thanh 6 chặng + nhãn <code>4/6</code></td><td><span class="pill pill-out">Ngoài mặt chính</span></td><td>—</td><td>Nhìn ngay tiến độ đạt được.</td></tr>
+        <tr><td>Kết quả</td><td>Thưởng <strong>mới đạt</strong> (<code>MỚI · Đồng +60</code>)</td><td><span class="pill pill-out">Ngoài mặt chính</span></td><td>— (thêm chip tuần chỉ khi vừa mở mốc tuần mới)</td><td>Tập trung cảm xúc vào quà vừa kiếm được.</td></tr>
+        <tr><td>Kết quả</td><td>Lượt còn lại + <code>Thử lại</code> + <code>Về sảnh</code></td><td><span class="pill pill-out">Ngoài mặt chính</span></td><td>(<code>QC +1</code> thay/cạnh khi hết lượt miễn phí)</td><td>Giữ nhịp chơi lại liền mạch.</td></tr>
+        <tr><td>Kết quả</td><td>Ảnh đảo chương lớn</td><td><span class="pill pill-hide">Ẩn hẳn</span></td><td>—</td><td>Vừa rời trận đó, tiết kiệm ~190 px.</td></tr>
+        <tr><td>Kết quả</td><td>Mã đề, giờ chạy <code>1:35</code>, thẻ Bạc/Vàng khóa</td><td><span class="pill pill-tap">Chạm mới xem</span></td><td>Chạm <code>!</code> góc trên phải → <strong>Popover</strong></td><td>Không làm nặng mắt ở màn vừa thua.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <footer>
+    Tất cả đường dẫn ảnh là tương đối trong thư mục <code>/tmp/loop-slam-outputs/p8/compact/</code>, không tải tài nguyên ngoài mạng. Chi tiết đầy đủ &amp; prompt nằm trong <code>plan.md</code>.
+  </footer>
+</main>
+
+    <section>
+      <div class="sec-head"><h2><span class="num">★</span> Ý kiến của Opus (điều phối)</h2></div>
+      <div class="card-body" style="max-width:820px">
+        <p><strong>Đề xuất: Compact 2 + màn kết quả gọn.</strong></p>
+        <ul>
+          <li>Compact 2 vẫn giữ ảnh sân (biết hôm nay đánh ở đâu) và 3 rương trên thanh 6 chấm, nên người chơi thấy ngay "đi xa thì có rương", là thứ kéo quay lại mỗi ngày. Mọi con số (thưởng từng rương, mã đề, luật tuần, mô tả biến tấu) chỉ hiện khi chạm rương hoặc nút !.</li>
+          <li>Compact 1 gọn nhất nhưng mất hẳn rương, người chơi không thấy phần thưởng nếu không chạm, nên động lực yếu hơn.</li>
+          <li>Màn kết quả gọn: chỉ một thẻ thưởng vừa nhận to giữa màn, vé còn lại, Thử lại / Về sảnh; thẻ đã nhận trước và mốc còn khóa xem bằng nút !.</li>
+          <li>Khi làm: ảnh popover có lỗi gen (trùm lặp ở chặng 6 thay cho rương Vàng), bản thật vẫn là rương Vàng cạnh đầu trùm. Popover đóng khi chạm ra ngoài, nút Back hoặc Esc; vùng chạm rương và ! từ 44 px.</li>
+        </ul>
+        <p>Luật giữ nguyên. Sau khi anh/chị chọn, Astra sửa giao diện trong PR #36, Helium review bằng ảnh thật ở 390×844 và 390×640.</p>
+      </div>
+    </section>
+</body>
+</html>
