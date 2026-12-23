@@ -8,8 +8,8 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <link rel="icon" href="./assets/robot-DyNOVV3S.png">
     <title>Loop Slam!</title>
-    <script type="module" crossorigin src="./assets/index-CgepmD5y.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-COq36i93.css">
+    <script type="module" crossorigin src="./assets/index-j8Ofu_mi.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DfdDtTKV.css">
   </head>
   <body>
     <canvas id="game" aria-label="Loop Slam!"></canvas>
@@ -54,11 +54,11 @@
           <div id="lock" hidden><img src="./assets/lock-CjL-NSjU.png" width="74" alt=""><span></span></div>
         </div>
         <div id="battle-row"><button id="battle-boss" class="chip" hidden></button><button id="battle-cp" class="chip"></button></div>
-        <div id="progress" role="group"><div id="milestones" class="track"></div></div>
+        <div id="progress" role="group"><div id="milestones"></div></div>
         <button class="primary" id="play">CHIẾN ĐẤU<small><i role="img" aria-label="Tốn năng lượng" class="battery"></i> 5</small></button>
       </div>
       <div id="gear" hidden>
-        <div id="rig"><div id="robot"></div><div id="slots"></div><span id="cp" class="chip"></span></div>
+        <div id="rig"><div id="robot"></div><div id="slots"></div><span id="cp" class="chip"></span><span id="plans" class="chip"></span></div>
         <div class="actions"><span id="capacity"></span>
           <button class="secondary" id="equip"><img src="./assets/equip-BPxuL3ti.png" alt="">Mặc nhanh</button>
           <button class="primary" id="merge"><img src="./assets/merge-eu55FYYz.png" alt="">Ghép</button>
@@ -69,7 +69,7 @@
       </div>
       <div id="shop" hidden></div>
       <div id="trials" hidden>
-        <div class="segments" role="group" aria-label="Thử thách">
+        <div class="ui-tabs" role="group" aria-label="Thử thách">
           <button id="caves-segment"><img src="./assets/cave-coin-g6sF0ZVk.png" alt="">Hang</button>
           <button id="tower-segment" aria-disabled="true"><img src="./assets/padlock-C5fem2_i.png" alt="">Leo tháp</button>
         </div>
@@ -83,7 +83,7 @@
         <button aria-label="Tiềm năng" aria-disabled="true"><img src="./assets/chip-DXC8-lfc.png" alt=""></button>
         <button id="trials-tab" aria-label="Thử thách" aria-disabled="true"><img src="./assets/trophy-B9eaTL-8.png" alt=""></button>
       </nav>
-      <div id="toast" class="panel" role="status" aria-live="polite"></div>
+      <div id="toast" class="ui-toast" role="status" aria-live="polite"></div>
     </section>
     <dialog class="panel" tabindex="-1" id="detail" aria-labelledby="detail-title"></dialog>
     <dialog class="panel" tabindex="-1" id="merged" aria-labelledby="merged-title"></dialog>
@@ -96,9 +96,11 @@
       <div id="cave-reward" hidden></div>
       <div id="drops"></div>
       <div class="guide" id="support-gift" hidden></div>
+      <div class="guide" id="clear-reward" hidden></div>
       <div class="panel" id="retry-help" hidden></div>
       <div class="panel resources" id="earned" role="group" aria-label="Phần thưởng">
         <span class="chip"><i role="img" aria-label="Xu" class="coin"></i><span>+<span id="earned-coins"></span></span></span>
+        <span class="chip"><i role="img" aria-label="Bản vẽ" class="plan"></i><span>+<span id="earned-plans"></span></span></span>
         <span class="chip"><i role="img" aria-label="Tinh thể" class="gem"></i><span>+<span id="earned-gems"></span></span></span>
       </div>
       <button class="secondary" id="double" hidden></button>
@@ -107,30 +109,33 @@
     </section>
     <div id="hud" hidden>
       <canvas id="combat" aria-hidden="true"></canvas>
+      <div id="low-hp" aria-hidden="true"></div>
       <div id="resonances"></div>
       <header id="battle-header">
-        <div class="row panel-gold">
+        <div class="row">
           <b class="hard-badge" id="hard-badge" hidden>Khó</b>
-          <span id="number" role="img"></span>
-          <div id="dots" class="track"><i class="fill"></i></div>
+          <span id="number" role="img" hidden></span>
+          <div id="dots" class="ui-bar ui-bar-stage" role="img"><span><i></i></span><em></em></div>
         </div>
-        <button aria-label="Tạm dừng" id="pause" class="secondary"><img src="./assets/pause-CCdDIhjj.png" width="27" loading="lazy" alt=""></button>
-        <div class="rewards">
-          <div class="meters">
-            <div id="xp" role="img"><b id="level"></b><span class="track"><i class="fill"></i></span></div>
-            <div id="overload" role="img" aria-label="Quá tải" hidden>
-              <img src="./assets/bolt-UWurq7dd.png" alt="" draggable="false" width="23">
-              <span class="track"><i></i></span>
-              <img id="cutguard" src="./assets/cutguard-CXeD1JLR.png" alt="Chặn một nhát cắt" width="24" hidden>
-              <b id="line-left"></b>
-            </div>
+        <div class="meters">
+          <div id="xp" role="img"><b id="level"></b><span class="ui-bar"><span><i></i></span></span></div>
+          <div id="overload" role="img" aria-label="Quá tải" hidden>
+            <img src="./assets/bolt-UWurq7dd.png" alt="" draggable="false">
+            <img id="cutguard" src="./assets/cutguard-CXeD1JLR.png" alt="Chặn một nhát cắt" hidden>
+            <span class="ui-bar ui-bar-charge"><span><i></i></span></span>
           </div>
-          <button id="skip-fight" hidden aria-label="Bỏ qua hướng dẫn">Bỏ qua</button>
+        </div>
+        <button id="skip-fight" hidden aria-label="Bỏ qua hướng dẫn">Bỏ qua</button>
+        <button aria-label="Tạm dừng" id="pause" class="secondary ui-icon-button"><img src="./assets/pause-CCdDIhjj.png" loading="lazy" alt=""></button>
+        <div id="goal">
+          <div id="objective" role="img" hidden></div>
+          <canvas id="boss-health" width="688" height="40" aria-hidden="true"></canvas>
+        </div>
+        <div id="float">
+          <b id="line-left"></b>
+          <div id="modifier" role="img" hidden></div>
           <div class="chip" id="wallet"><i role="img" aria-label="Xu" class="coin"></i><span id="coins"></span></div>
         </div>
-        <div id="modifier" hidden></div>
-        <div id="objective" role="img" hidden></div>
-        <canvas id="boss-health" width="560" height="68" aria-hidden="true"></canvas>
         <div id="hint" role="status"></div>
       </header>
       <div id="streak" hidden aria-hidden="true">
@@ -178,7 +183,7 @@
     <div id="notice" role="status" hidden></div>
     <div id="loading" role="group" tabindex="-1" aria-labelledby="loading-text">
       <h1>Loop Slam!</h1>
-      <div class="track"><i class="fill" id="loading-bar"></i></div>
+      <div class="ui-bar"><span><i id="loading-bar"></i></span></div>
       <p id="loading-text" role="status">Đang gọi đàn nấm…</p>
     </div>
   </body>
